@@ -12,7 +12,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 2rem;
+    font-size: var(--font-size-subsection-title);
     font-weight: bold;
     transition: color 0.3s ease;
   }

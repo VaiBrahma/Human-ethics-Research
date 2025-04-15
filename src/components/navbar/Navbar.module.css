@@ -12,6 +12,10 @@
     position: relative;
 }
 
+.smallHeight{
+    height: 70px;
+}
+
 .nav2 {
     width: 100%;
     background-color: transparent;
@@ -22,6 +26,13 @@
     top: 80px;
     padding: 10px 0;
     /* border: 1px solid red; */
+}
+
+.hamburgermenu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(1.6);
 }
 
 .seminav{
@@ -74,6 +85,7 @@
     margin: 0;
     display: flex;
     align-items: center;
+    gap: 10px;
     /* border: 1px solid red; */
 }
 
@@ -146,7 +158,63 @@
 .content .box li:hover a {
     color: #6a63b4;
 }
-    
+
+.nav3{
+    padding: 16px;
+    position: absolute;
+    width: 100%;
+    background: linear-gradient(90deg,var(--secondary-color), var(--bg-color));
+    /* box-shadow: 10px 0 8px #33333394; */
+    z-index: 1000;
+}
+
+.dropdown{
+    padding: 8px;
+    border-bottom: 1px solid #7b7b7b7f;
+}
+
+.dropdown .content{
+    margin: 0;
+    flex-direction: column;
+    gap:0;
+    padding: 10px;
+    border-radius: 16px;
+    color: #e1e1e1;
+    margin-top: 8px;
+    background: var(--accent-color);
+}
+
+.dropdown .content h4{
+    font-size: 1rem;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(108, 108, 108, 0.368);
+    border-radius: 0;
+}
+
+.dropdown .content li{
+    line-height: 1.5;
+}
+
+.dropdown .content .box{
+    gap: 10px;
+}
+
+summary{
+    cursor: pointer;
+}
+
+summary:hover{
+    font-weight: bold;
+}
+
+details summary {
+    list-style: none;  
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
 @media (max-width: 750px) {
     .nav2 {
       display: none;

@@ -12,7 +12,7 @@
     display: flex;
     justify-content: space-around;
     align-items: center;
-    border-bottom: 4px solid #c3c3c35d;
+    border-bottom: 3.5px solid #c3c3c35d;
     position: relative;
   }
   
@@ -39,10 +39,6 @@
     display: none;
   }
   
-  .content_box .content h2 {
-    margin-bottom: 10px;
-  }
-  
   .line {
     position: absolute;
     top: 62px;
@@ -56,4 +52,9 @@
   
   .content_box .content.show {
     display: block;
+  }
+
+  .content p{
+    font-size: var(--font-size-ui);
+    line-height: 2;
   }

@@ -5,13 +5,15 @@
   --text-color: #111827;
   --bg-color: #F9FAFB;
 
-  --font-size-page-title: 3rem;
-  --font-size-section-title: 2.25rem;
-  --font-size-subsection-title: 1.75rem;
-  --font-size-small-section: 1.5rem;
-  --font-size-body: 1.125rem;
-  --font-size-note: 1.1rem;
-  --font-size-ui: 0.875rem;
+
+  --font-size-page-title: clamp(2.25rem, 6vw, 3rem);         /* From large phones to desktops */
+  --font-size-section-title: clamp(1.75rem, 5vw, 2.25rem);
+  --font-size-subsection-title: clamp(1.25rem, 4.5vw, 2rem);
+  --font-size-small-section: clamp(1.25rem, 4vw, 1.5rem);
+  --font-size-body: clamp(1rem, 2.5vw, 1.125rem);             /* Keep body text subtle on mobile */
+  --font-size-note: clamp(1rem, 2.25vw, 1.1rem);
+  --font-size-ui: clamp(0.90rem, 2vw, 1rem);              /* UI elements, buttons, etc. */
+  
 
   --font-weight-bold: 700;
   --font-weight-semibold: 600;

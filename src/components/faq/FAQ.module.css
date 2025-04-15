@@ -13,7 +13,7 @@
 .question {
   padding: 1rem;
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: var(--font-size-note);
   font-weight: 600;
   background-color: transparent;
   border: none;
@@ -40,6 +40,6 @@
 
 .answerText {
   padding: 0 1rem 1rem;
-  font-size: 1rem;
+  font-size: var(--font-size-ui);
   line-height: 1.6;
 }
