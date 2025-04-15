@@ -14,7 +14,8 @@ const Home = () => {
             <div className={styles.para}>
               <span className={styles.highlight}>Human research</span> involves studies that engage directly with individuals, their biological materials, or personal data. This encompasses a wide spectrum of research activities across disciplines. Before initiating any project involving people, their information, or tissue samples, it is essential to obtain <span className={styles.highlight}>prior approval</span> from the <span className={styles.highlight}>Human Research Ethics Committee (HREC)</span> at IIT Roorkee. If you're unsure whether your research requires ethics clearance, or if you have any related queries, please reach out to the <span className={styles.highlight}>Ethics, Integrity, and Biosafety</span> team for guidance and support.
             </div>
-            <div className={styles.contactblock}>
+        </div>
+        <div className={styles.contactblock}>
               <div className={styles.head2}>Contact Us</div>
               <ul className={styles.contactList}>
                 <li>
@@ -25,8 +26,8 @@ const Home = () => {
                 </li>
                 <li>
                   <a href="tel:+911234567890" className={styles.contactItem}>
-                    <MdPhone style={{ color: "#1E40AF", marginRight: "8px" }} />
-                    +91 12345 67890
+                    <MdPhone style={{ color: "#75baff", marginRight: "8px" }} />
+                    +91-1332-285XXX
                   </a> (not in service at the moment)
                 </li>
                 <li>
@@ -39,7 +40,6 @@ const Home = () => {
                 </li>
               </ul>
             </div>
-        </div>
         <SecondaryTabs/>
     </div>
   );

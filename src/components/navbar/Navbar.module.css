@@ -1,7 +1,6 @@
 .nav1 {
-    position: absolute;
     width: 100%;
-    height: 80px;
+    height: 100px;
     background-color: transparent;
     transition: all 0.3s;
     z-index: 1000;
@@ -9,13 +8,11 @@
     align-items: center;
     justify-content: space-between;
     padding: 5px 20px;
-    gap: 10px;
-    top: 0;
     border-bottom: 1px solid;
+    position: relative;
 }
 
 .nav2 {
-    position: absolute;
     width: 100%;
     background-color: transparent;
     transition: all 0.3s;
@@ -24,6 +21,7 @@
     justify-content: center;
     top: 80px;
     padding: 10px 0;
+    /* border: 1px solid red; */
 }
 
 .seminav{
@@ -50,11 +48,26 @@
     font-weight: var(--font-weight-bold);
 }
 
-.falseNav{
+.seminav_dropdown {
+    position: absolute;
+    background: linear-gradient(90deg,var(--secondary-color), var(--bg-color));;
     width: 100%;
-    height: 120px;
-    /* border: 1px solid black; */
+    border-radius: 0 0 16px 16px;
+    top: 140px;
+    padding: 10px 10px 50px 10px;
+    box-shadow: 0 10px 8px #86868673;
+    /* max-width: 500px; */
+    z-index: 999;
+    animation: dropdownIn 0.4s ease-in-out;
 }
+
+.iitrlogopng{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .navigationButton {
     list-style: none;
     padding: 1rem;
@@ -89,7 +102,52 @@
     cursor: pointer;
 }
 
-@media (max-width: 980px) {
+.content{
+    display: flex;
+    justify-content: space-around;
+    /* align-items: center; */
+    gap: 25px;
+}
+
+.content .box{
+    display: flex;
+    /* justify-content: center; */
+    /* align-items: center; */
+    flex-direction: column;
+    gap: 16px;
+}
+
+.content  h4{
+    padding: 8px;
+    border-bottom: 2px solid;
+    border-radius: 2px;
+}
+
+.content  h4:hover, .content li:hover{
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.content li:hover, .content a:hover{
+    color: #6a63b4;
+}
+    
+.content .box li{
+    list-style: none;
+    line-height: 2;
+    font-size: var(--font-size-ui);
+}
+
+.content .box li a{
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.content .box li:hover a {
+    color: #6a63b4;
+}
+    
+@media (max-width: 750px) {
     .nav2 {
       display: none;
     }
@@ -97,4 +155,17 @@
     .falseNav{
         height: 80px;
     }
+}
+
+@keyframes dropdownIn {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.95);
+    transform-origin: top;
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
 }

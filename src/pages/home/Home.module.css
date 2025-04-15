@@ -38,18 +38,15 @@
     /* border: 1px solid; */
     border-radius: 25px;
     padding: 25px;
-    margin: 25px 10px;
+    margin: 25px auto;
     /* box-shadow: 0 0 1rem #c8c8c8; */
     border: 2px solid var(--accent-color);
     transition: all 0.3s ease-in-out;
     color: #E5E7EB;
     background-color: var(--accent-color);
+    width: 90%;
+    margin-bottom: 100px;
 }
-
-/* .contactblock:hover{
-    color: #E5E7EB;
-    background-color: var(--accent-color);
-} */
 
 .head2{
     font-weight: var(--font-weight-bold);
@@ -59,13 +56,5 @@
 
 .contactblock li{
     margin-left: 25px;
-    font-weight: 300;
-    line-height: 1.8;
-}
-
-.slogan{
-    /* border: 1px solid red; */
-    text-align: center;
-    padding: 25px;
-    font-size: 1.2rem;
+    line-height: 2;
 }

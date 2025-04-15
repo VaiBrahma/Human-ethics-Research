@@ -7,7 +7,7 @@ const Layout = () => {
   return (
     <div className={styles.container}>
       <Navbar/>
-      <Home/>s
+      <Home/>
       <Footer/>
     </div>
   );
