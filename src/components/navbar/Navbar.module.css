@@ -215,13 +215,15 @@ summary::-webkit-details-marker {
     display: none;
 }
 
-@media (max-width: 750px) {
+@media (max-width: 830px) {
     .nav2 {
       display: none;
     }
+}
 
-    .falseNav{
-        height: 80px;
+@media (max-width: 400px) {
+    .iitrlogo{
+        height: 55%;
     }
 }
 

@@ -12,7 +12,7 @@ const Navbar = () => {
 
     useEffect(() => {
         const checkWidth = () => {
-            setIsSmallDisplay(window.innerWidth <= 750);
+            setIsSmallDisplay(window.innerWidth <= 830);
         };
 
         checkWidth();
