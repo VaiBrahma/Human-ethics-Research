@@ -3,6 +3,7 @@ import ThemeButton from '../themeToggleButton/ThemeToggleButton';
 import { useTheme } from '../../context/ThemeProvider';
 import { useEffect, useState } from 'react';
 import { RxCross2, RxHamburgerMenu } from "react-icons/rx";
+import { NavLink } from 'react-router-dom';
 
 const Navbar = () => {
     const { darkMode } = useTheme();
@@ -47,13 +48,13 @@ const Navbar = () => {
             {!isSmallDisplay && (
                 <nav className={styles.nav2}>
                     <ul className={styles.seminav}>
-                        <li onMouseEnter={() => setFlag(0)}>About</li>
-                        <li onMouseEnter={() => setFlag(1)}>Events</li>
-                        <li onMouseEnter={() => setFlag(2)}>Committee</li>
-                        <li onMouseEnter={() => setFlag(3)}>Human ethics</li>
-                        <li onMouseEnter={() => setFlag(4)}>Applications</li>
-                        <li onMouseEnter={() => setFlag(5)}>Downloads</li>
-                        <li onMouseEnter={() => setFlag(6)}>Resources</li>
+                        <li onMouseEnter={() => setFlag(0)}> <NavLink to='/about'>About</NavLink></li>
+                        <li onMouseEnter={() => setFlag(1)}><NavLink to='/events'>Events</NavLink></li>
+                        <li onMouseEnter={() => setFlag(2)}><NavLink to='/committee'>Committee</NavLink></li>
+                        <li onMouseEnter={() => setFlag(3)}><NavLink to='/human-ethics'>Human ethics</NavLink></li>
+                        <li onMouseEnter={() => setFlag(4)}><NavLink to='/applications'>Applications</NavLink></li>
+                        <li onMouseEnter={() => setFlag(5)}><NavLink to='/downloads'>Downloads</NavLink></li>
+                        <li onMouseEnter={() => setFlag(6)}><NavLink to='/resources'>Resources</NavLink></li>
                     </ul>
 
                     {flag === 1 && (
