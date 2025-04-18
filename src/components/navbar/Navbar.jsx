@@ -12,13 +12,20 @@ const Navbar = () => {
     const [isSmallDisplay, setIsSmallDisplay] = useState(false);
 
     useEffect(() => {
-        const checkWidth = () => {
-            setIsSmallDisplay(window.innerWidth <= 830);
+        const debounce = (func, delay) => {
+            let timeout;
+            return () => {
+                clearTimeout(timeout);
+                timeout = setTimeout(func, delay);
+            };
         };
-
+    
+        const checkWidth = () => setIsSmallDisplay(window.innerWidth <= 830);
+        const debouncedCheck = debounce(checkWidth, 200);
+    
         checkWidth();
-        window.addEventListener('resize', checkWidth);
-        return () => window.removeEventListener('resize', checkWidth);
+        window.addEventListener('resize', debouncedCheck);
+        return () => window.removeEventListener('resize', debouncedCheck);
     }, []);
 
     return (
@@ -48,13 +55,13 @@ const Navbar = () => {
             {!isSmallDisplay && (
                 <nav className={styles.nav2}>
                     <ul className={styles.seminav}>
-                        <li onMouseEnter={() => setFlag(0)}> <NavLink to='/about'>About</NavLink></li>
-                        <li onMouseEnter={() => setFlag(1)}><NavLink to='/events'>Events</NavLink></li>
-                        <li onMouseEnter={() => setFlag(2)}><NavLink to='/committee'>Committee</NavLink></li>
-                        <li onMouseEnter={() => setFlag(3)}><NavLink to='/human-ethics'>Human ethics</NavLink></li>
-                        <li onMouseEnter={() => setFlag(4)}><NavLink to='/applications'>Applications</NavLink></li>
-                        <li onMouseEnter={() => setFlag(5)}><NavLink to='/downloads'>Downloads</NavLink></li>
-                        <li onMouseEnter={() => setFlag(6)}><NavLink to='/resources'>Resources</NavLink></li>
+                        <li onMouseEnter={() => setFlag(0)}><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/about'>About</NavLink></li>
+                        <li onMouseEnter={() => setFlag(1)}><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/events'>Events</NavLink></li>
+                        <li onMouseEnter={() => setFlag(2)}><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/committee'>Committee</NavLink></li>
+                        <li onMouseEnter={() => setFlag(3)}><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/human-ethics'>Human ethics</NavLink></li>
+                        <li onMouseEnter={() => setFlag(4)}><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/applications'>Applications</NavLink></li>
+                        <li onMouseEnter={() => setFlag(5)}><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/downloads'>Downloads</NavLink></li>
+                        <li onMouseEnter={() => setFlag(6)}><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/resources'>Resources</NavLink></li>
                     </ul>
 
                     {flag === 1 && (
@@ -185,19 +192,12 @@ const Navbar = () => {
                     <ul className={styles.seminav2}>
 
                         <details className={styles.dropdown}>
-                            <summary>About</summary>
+                            <summary><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/about'>About</NavLink></summary>
                         </details>
 
                         <details className={styles.dropdown}>
-                            <summary>Events</summary>
+                            <summary><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/events'>Events</NavLink></summary>
                             <div className={styles.content}>
-                                <div className={styles.box}>
-                                    <h4>Workshops</h4>
-                                    <div className={styles.list}>
-                                        <li>Faculty Workshops</li>
-                                        <li>Student Workshops</li>
-                                    </div>
-                                </div>
                                 <div className={styles.box}>
                                     <h4>Ethics Committee Meetings</h4>
                                     <div className={styles.list}>
@@ -205,11 +205,18 @@ const Navbar = () => {
                                         <li>Past Meetings</li>
                                     </div>
                                 </div>
+                                <div className={styles.box}>
+                                    <h4>Workshops</h4>
+                                    <div className={styles.list}>
+                                        <li>Faculty Workshops</li>
+                                        <li>Student Workshops</li>
+                                    </div>
+                                </div>
                             </div>
                         </details>
 
                         <details className={styles.dropdown}>
-                            <summary>Committee</summary>
+                            <summary><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/committee'>Committee</NavLink></summary>
                             <div className={styles.content}>
                                 <div className={styles.box}>
                                     <h4>Current Committee Members</h4>
@@ -228,7 +235,7 @@ const Navbar = () => {
                         </details>
 
                         <details className={styles.dropdown}>
-                            <summary>Human Ethics</summary>
+                            <summary><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/human-ethics'>Human Ethics</NavLink></summary>
                             <div className={styles.content}>
                                 <div className={styles.box}>
                                     <h4>Clinical Trials</h4>
@@ -250,7 +257,7 @@ const Navbar = () => {
                         </details>
 
                         <details className={styles.dropdown}>
-                            <summary>Applications</summary>
+                            <summary><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/applications'>Applications</NavLink></summary>
                             <div className={styles.content}>
                                 <div className={styles.box}>
                                     <h4>Approved Projects</h4>
@@ -272,7 +279,7 @@ const Navbar = () => {
                         </details>
 
                         <details className={styles.dropdown}>
-                            <summary>Downloads</summary>
+                            <summary><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/downloads'>Downloads</NavLink></summary>
                             <div className={styles.content}>
                                 <div className={styles.box}>
                                     <h4>Templates</h4>
@@ -282,7 +289,7 @@ const Navbar = () => {
                         </details>
 
                         <details className={styles.dropdown}>
-                            <summary>Resources</summary>
+                            <summary><NavLink className={({ isActive }) =>`${styles.navItem} ${isActive ? styles.active : ''}`} to='/resources'>Resources</NavLink></summary>
                             <div className={styles.content}>
                                 <div className={styles.box}>
                                     <h4>Bio Safety</h4>
