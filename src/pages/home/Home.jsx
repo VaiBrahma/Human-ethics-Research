@@ -20,15 +20,15 @@ const Home = () => {
               <ul className={styles.contactList}>
                 <li>
                   <a href="mailto:humanethics@iitr.ac.in" className={styles.contactItem}>
-                    <SiGmail style={{ color: "#D44638", marginRight: "8px" }} />
+                    <SiGmail className='inline' style={{ color: "#D44638", marginRight: "8px" }} />
                     humanethics@iitr.ac.in
                   </a>
                 </li>
                 <li>
                   <a href="tel:+911234567890" className={styles.contactItem}>
-                    <MdPhone style={{ color: "#75baff", marginRight: "8px" }} />
+                    <MdPhone className="inline" style={{ color: "#75baff", marginRight: "8px" }} />
                     +91-1332-285XXX
-                  </a> (not in service at the moment)
+                  </a>
                 </li>
                 <li>
                   Join the monthly Ethics Drop-In Session (held once a month or every five months, as advised),

@@ -1,6 +1,7 @@
 import DesignContainer from '../designContainer/DesignContainer';
 import Socials from '../socials/Socials';
 import styles from './Footer.module.css';
+import { MdEmail, MdPhone, MdLocationOn } from 'react-icons/md';
 
 const Footer = () => {
   return (
@@ -13,8 +14,9 @@ const Footer = () => {
         <div className={styles.upperSection}>
           <div className={styles.box}>
             <h4>Contact Us</h4>
-            <p>Phone: +91-1332-285XXX</p>
-            <p>Email: humanethics@iitr.ac.in</p>
+            <p><MdPhone className='inline'/> +91-1332-285XXX</p>
+            <p><MdEmail className='inline'/> humanethics@iitr.ac.in</p>
+            <p><MdLocationOn className='inline'/> H-404, Department of Humanities and Social Sciences, Indian Institute of Technology Roorkee, Roorkee, Uttarakhand 247667</p>
             <Socials/>
           </div>
           <div className={styles.box}>

@@ -31,7 +31,7 @@ const Navbar = () => {
     return (
         <div className={styles.container}>
             <nav className={`${styles.nav1} ${isSmallDisplay ? styles.smallHeight : ''}`}>
-                <a href="https://iitr.ac.in" target="_blank" rel="noopener noreferrer" className={styles.iitrlogopng}>
+                <a href="/" className={styles.iitrlogopng}>
                     {darkMode ? (
                         <img src="/images/iitrlogopngdark.png" alt="Indian Institute of Technology Roorkee" className={styles.iitrlogo} draggable="false" />
                     ) : (
@@ -68,17 +68,17 @@ const Navbar = () => {
                         <div className={styles.seminav_dropdown} onMouseLeave={() => setFlag(null)}>
                             <div className={styles.content}>
                                 <div className={styles.box}>
-                                    <h4>Workshops</h4>
-                                    <div className={styles.list}>
-                                        <li>Faculty Workshops</li>
-                                        <li>Student Workshops</li>
-                                    </div>
-                                </div>
-                                <div className={styles.box}>
                                     <h4>Ethics Committee Meetings</h4>
                                     <div className={styles.list}>
                                         <li>Upcoming Meeting</li>
                                         <li>Past Meetings</li>
+                                    </div>
+                                </div>
+                                <div className={styles.box}>
+                                    <h4>Workshops</h4>
+                                    <div className={styles.list}>
+                                        <li>Faculty Workshops</li>
+                                        <li>Student Workshops</li>
                                     </div>
                                 </div>
                             </div>
@@ -90,6 +90,7 @@ const Navbar = () => {
                             <div className={styles.content}>
                                 <div className={styles.box}>
                                     <h4>Current Committee Members</h4>
+                                    <p className='text-[14px] text-[#aeaeae]'>1 Mar 2025 - 28 Feb 2027</p>
                                     <div className={styles.list}>
                                         <li><a href="/docs/CurrentCommitteeMembers.pdf" target="_blank" rel="noopener noreferrer">Authority Letter</a></li>
                                         <li>Members</li>
@@ -97,6 +98,7 @@ const Navbar = () => {
                                 </div>
                                 <div className={styles.box}>
                                     <h4>Past Committee Members</h4>
+                                    <p className='text-[14px] text-[#aeaeae]'>1 Mar 2021 - 1 Mar 2023</p>
                                     <div className={styles.list}>
                                         <li><a href="/docs/PastCommitteeMembers.pdf" target="_blank" rel="noopener noreferrer">Authority Letter</a></li>
                                     </div>
@@ -134,9 +136,9 @@ const Navbar = () => {
                                 <div className={styles.box}>
                                     <h4>Approved Projects</h4>
                                     <div className={styles.list}>
-                                        <li>Meething 21 Mar 2025</li>
-                                        <li>Meething 10 Jan 2025</li>
-                                        <li>Meething 16 Dec 2024</li>
+                                        <li>Meeting 21 Mar 2025</li>
+                                        <li>Meeting 10 Jan 2025</li>
+                                        <li>Meeting 16 Dec 2024</li>
                                     </div>
                                 </div>
                                 <div className={styles.box}>

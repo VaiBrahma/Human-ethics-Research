@@ -58,3 +58,28 @@
     font-size: var(--font-size-ui);
     line-height: 2;
   }
+
+  .al{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .date{
+    font-size: var(--font-size-ui);
+    color: #71717174;
+    height: 10px;
+  }
+
+  .pdf{
+    width: 100%;
+    margin: auto;
+  }
+
+  .line2{
+    top: 76px;
+  }
+
+  .margin{
+    margin-top: 16px;
+  }
