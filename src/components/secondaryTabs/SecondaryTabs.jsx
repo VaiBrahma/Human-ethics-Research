@@ -27,7 +27,7 @@ const SecondaryTabs = () => {
         <div ref={lineRef} className={styles.line}></div>
       </div>
       <div className={styles.content_box}>
-        <div className={`${styles.content} ${flag === 0 ? styles.show : ''}`}><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam velit laboriosam consequuntur cum quisquam deleniti, soluta alias pariatur maxime facere itaque provident voluptates dolorum quis est id ex maiores assumenda. Dignissimos eum, perferendis laboriosam aspernatur sunt voluptas! Blanditiis, quod! Officiis dignissimos omnis vitae cum inventore id animi doloremque harum illo.</p></div>
+        <div className={`${styles.content} ${flag === 0 ? styles.show : ''}`}><p>(Currently no Updates are available!)</p></div>
         <div className={`${styles.content} ${flag === 1 ? styles.show : ''}`}><FAQ/></div>
       </div>
     </div>
