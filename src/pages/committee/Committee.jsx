@@ -17,7 +17,7 @@ const Committee = () => {
         <div className={`${styles.date} text-center text-[#7d7d7dbd]`}>1 Mar 2025 - 28 Feb 2027</div>
       </div>
 
-      <div className={`${styles.members}`}>
+      <div className={`${styles.members}`} id='members'>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 px-4">
           {topMembers.map((person, index) => (
@@ -35,7 +35,9 @@ const Committee = () => {
 
       <div className={`${styles.title}`}>
         <h2 className={`${styles.heading}`}>Authority Letters</h2>
-        <SecondaryTabsLetter/>
+        <div id="authorityLetter">
+          <SecondaryTabsLetter/>
+        </div>
       </div>
     </div>
   );

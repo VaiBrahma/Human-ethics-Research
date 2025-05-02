@@ -4,7 +4,7 @@
 }
 
 .faqItem {
-  border-bottom: 1px solid #cccccc65;
+  border-bottom: 1px solid #8e8e8e65;
   margin-bottom: 1rem;
   overflow: hidden;
   transition: box-shadow 0.3s ease;
@@ -42,4 +42,13 @@
   padding: 0 1rem 1rem;
   font-size: var(--font-size-ui);
   line-height: 1.6;
+}
+
+.description{
+  font-weight: 400;
+  color: #767676b0;
+}
+
+.pdf{
+  margin-top: 20px;
 }

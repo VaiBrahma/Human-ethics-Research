@@ -4,12 +4,64 @@ import { useTheme } from '../../context/ThemeProvider';
 import { useEffect, useState } from 'react';
 import { RxCross2, RxHamburgerMenu } from "react-icons/rx";
 import { NavLink } from 'react-router-dom';
+import { HashLink} from 'react-router-hash-link';
+import { MdFileDownload } from "react-icons/md";
+
+const DocumentItem = ({ fileName, fileUrl }) => {
+    return (
+      <div className="flex items-center justify-between p-4 mb-2">
+        <a
+          href={fileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className=" h-8"
+        >
+          {fileName}
+        </a>
+  
+        <a
+          href={fileUrl}
+          download
+          className="px-4 py-2 hover:scale-2"
+        >
+            <MdFileDownload />
+        </a>
+      </div>
+    );
+  };
 
 const Navbar = () => {
     const { darkMode } = useTheme();
     const [flag, setFlag] = useState(-1);
     const [isOpen, setIsOpen] = useState(false);
     const [isSmallDisplay, setIsSmallDisplay] = useState(false);
+
+    const documents = [
+        {
+          fileName: "Cover Letter Template",
+          fileUrl: "/templates/Cover_Letter_Template.docx",
+        },
+        {
+          fileName: "Demographics Form Template",
+          fileUrl: "/templates/Demographics_Form_Template.docx",
+        },
+        {
+          fileName: "IHEC Ethics From Template",
+          fileUrl: "/templates/IHEC_Ethics_Form_Template.docx",
+        },
+        {
+          fileName: "Informed Consent From Template",
+          fileUrl: "/templates/Informed_Consent_Form_Template.docx",
+        },
+        {
+          fileName: "Positive and Negative Affect Schedule Questionnaire",
+          fileUrl: "/templates/Positive and Negative Affect Schedule_Questionnaire.docx",
+        },
+        {
+          fileName: "STAI Questionnaire",
+          fileUrl: "/templates/STAI_Questionnaire.docx",
+        },
+      ];
 
     useEffect(() => {
         const debounce = (func, delay) => {
@@ -92,15 +144,17 @@ const Navbar = () => {
                                     <h4>Current Committee Members</h4>
                                     <p className='text-[14px] text-[#aeaeae]'>1 Mar 2025 - 28 Feb 2027</p>
                                     <div className={styles.list}>
-                                        <li><a href="/docs/CurrentCommitteeMembers.pdf" target="_blank" rel="noopener noreferrer">Authority Letter</a></li>
-                                        <li>Members</li>
+                                        {/* <li><a href="/docs/CurrentCommitteeMembers.pdf" target="_blank" rel="noopener noreferrer">Authority Letter</a></li> */}
+                                        <li><HashLink smooth to="/committee#authorityLetter">Authority Letter</HashLink></li>
+                                        <li><HashLink smooth to="/committee#members">Members</HashLink></li>
                                     </div>
                                 </div>
                                 <div className={styles.box}>
                                     <h4>Past Committee Members</h4>
                                     <p className='text-[14px] text-[#aeaeae]'>1 Mar 2021 - 1 Mar 2023</p>
                                     <div className={styles.list}>
-                                        <li><a href="/docs/PastCommitteeMembers.pdf" target="_blank" rel="noopener noreferrer">Authority Letter</a></li>
+                                        {/* <li><HashLink smooth to="/committee#authorityLetter"><a href="/docs/PastCommitteeMembers.pdf" target="_blank" rel="noopener noreferrer">Authority Letter</a></HashLink></li> */}
+                                        <li><HashLink smooth to="/committee#authorityLetter">Authority Letter</HashLink></li>
                                     </div>
                                 </div>
                             </div>
@@ -158,7 +212,11 @@ const Navbar = () => {
                             <div className={styles.content}>
                                 <div className={styles.box}>
                                     <h4>Templates</h4>
-                                    <div className={styles.list}></div>
+                                    <div className={styles.list}>
+                                        {documents.map((doc, idx) => (
+                                            <DocumentItem key={idx} fileName={doc.fileName} fileUrl={doc.fileUrl} />
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -223,14 +281,16 @@ const Navbar = () => {
                                 <div className={styles.box}>
                                     <h4>Current Committee Members</h4>
                                     <div className={styles.list}>
-                                        <li><a href="/docs/CurrentCommitteeMembers.pdf" target="_blank" rel="noopener noreferrer" style={{color: "#e1e1e1"}}>Authority Letter</a></li>
-                                        <li>Members</li>
+                                        {/* <li><a href="/docs/CurrentCommitteeMembers.pdf" target="_blank" rel="noopener noreferrer" style={{color: "#e1e1e1"}}>Authority Letter</a></li> */}
+                                        <li><HashLink smooth to="/committee#authorityLetter">Authority Letter</HashLink></li>
+                                        <li><HashLink smooth to="/committee#members">Members</HashLink></li>
                                     </div>
                                 </div>
                                 <div className={styles.box}>
                                     <h4>Past Committee Members</h4>
                                     <div className={styles.list}>
-                                        <li><a href="/docs/PastCommitteeMembers.pdf" target="_blank" rel="noopener noreferrer" style={{color: "#e1e1e1"}}>Authority Letter</a></li>
+                                        {/* <li><a href="/docs/PastCommitteeMembers.pdf" target="_blank" rel="noopener noreferrer" style={{color: "#e1e1e1"}}>Authority Letter</a></li> */}
+                                        <li><HashLink smooth to="/committee#authorityLetter">Authority Letter</HashLink></li>
                                     </div>
                                 </div>
                             </div>
@@ -285,7 +345,11 @@ const Navbar = () => {
                             <div className={styles.content}>
                                 <div className={styles.box}>
                                     <h4>Templates</h4>
-                                    <div className={styles.list}></div>
+                                    <div className={styles.list}>
+                                    {documents.map((doc, idx) => (
+                                        <DocumentItem key={idx} fileName={doc.fileName} fileUrl={doc.fileUrl} />
+                                    ))}
+                                    </div>
                                 </div>
                             </div>
                         </details>

@@ -138,10 +138,10 @@
     border-radius: 2px;
 }
 
-.content  h4:hover, .content li:hover{
+/* .content  h4:hover, .content li:hover{
     color: var(--primary-color);
     cursor: pointer;
-}
+} */
 
 .content li:hover, .content a:hover{
     color: #6a63b4;
