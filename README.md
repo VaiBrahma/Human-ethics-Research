@@ -1,21 +1,24 @@
-# Human Ethics Research – IIT Roorkee
+# Human Ethics Research Portal — IIT Roorkee
 
-A web-based portal developed for managing human ethics research applications at **IIT Roorkee**.  
-It facilitates streamlined submission, review, and tracking of research proposals involving human subjects, ensuring compliance with ethical standards.
+Frontend for a portal to manage human ethics research applications at IIT Roorkee. Researchers submit proposals for studies involving human subjects, and the committee side can review and track those applications instead of doing it over email and paper forms.
 
----
+This repo is only the frontend. It talks to a separate backend API.
 
-## Features
+## Stack
 
-- Clean, responsive UI powered by Chakra UI
+- React 19 + Vite
+- React Router
+- Tailwind CSS
 
----
+## Running locally
 
-## Tech Stack
+```bash
+npm install
+npm run dev
+```
 
-| Layer      | Technology                  |
-|------------|-----------------------------|
-| Frontend   | React.js, Chakra UI         |
-| Deployment | Vercel |
+Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
 
----
+## Notes
+
+Built in 2025 for the institute's ethics review workflow. Screenshots and a proper walkthrough of the submission/review flow still need to be added here — the UI makes a lot more sense when you see the actual forms.
